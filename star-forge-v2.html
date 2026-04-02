@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>STAR FORGE ⭐</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --dark: #07080f;
+    --panel: #111527;
+    --border: #1e2a4a;
+    --text: #c8d4f0;
+    --accent: #4af7ff;
+    --prestige: #c084fc;
+    --prestige2: #a855f7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 16px 32px;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(74,247,255,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,165,0,0.06) 0%, transparent 50%);
+  }
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 28%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 55%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 72%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 82%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 8%,  rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 38% 58%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 88%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5%  50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 35%, rgba(255,255,255,0.4) 0%, transparent 100%);
+    pointer-events:none; z-index:0;
+  }
+
+  /* HEADER */
+  .header { position:relative; z-index:1; text-align:center; margin-bottom:14px; width:100%; }
+  h1 {
+    font-family:'Orbitron', monospace; font-weight:900;
+    font-size: clamp(1.3rem,5vw,2rem);
+    letter-spacing:0.12em; color:var(--gold);
+    text-shadow: 0 0 20px rgba(255,215,0,0.5), 0 0 40px rgba(255,215,0,0.2);
+  }
+  .subtitle { font-size:0.75rem; letter-spacing:0.25em; color:var(--accent); opacity:0.6; text-transform:uppercase; }
+  .prestige-label {
+    font-size:0.72rem; letter-spacing:0.2em; color:var(--prestige);
+    margin-top:2px; display:none;
+  }
+
+  /* SAVE INDICATOR */
+  .save-dot {
+    position:fixed; top:12px; right:12px; z-index:100;
+    font-size:0.65rem; letter-spacing:0.1em; color:rgba(74,247,255,0.5);
+    display:flex; align-items:center; gap:5px;
+  }
+  .save-dot::before {
+    content:''; width:6px; height:6px; border-radius:50%;
+    background:rgba(74,247,255,0.5);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* SCORE */
+  .score-panel {
+    background:var(--panel); border:1px solid var(--border);
+    border-radius:12px; padding:12px 20px; text-align:center;
+    width:100%; max-width:400px; margin-bottom:16px;
+    box-shadow:0 0 30px rgba(255,215,0,0.06);
+    position:relative; z-index:1;
+  }
+  .score-row { display:flex; justify-content:space-between; gap:12px; }
+  .score-block { flex:1; }
+  .score-value {
+    font-family:'Orbitron',monospace; font-size:clamp(1.6rem,6vw,2.4rem);
+    font-weight:900; color:var(--gold);
+    text-shadow:0 0 15px rgba(255,215,0,0.4); line-height:1;
+  }
+  .score-label { font-size:0.65rem; letter-spacing:0.25em; opacity:0.4; text-transform:uppercase; margin-top:2px; }
+  .per-sec { font-size:0.78rem; color:var(--accent); margin-top:6px; letter-spacing:0.08em; text-align:center; }
+  .prestige-count { font-size:0.72rem; color:var(--prestige); margin-top:3px; letter-spacing:0.08em; display:none; }
+
+  /* DAILY BONUS */
+  .daily-btn {
+    background: linear-gradient(135deg,#1a2540,#0d1020);
+    border:1px solid rgba(74,247,255,0.4);
+    color:var(--accent); border-radius:10px;
+    padding:8px 16px; font-family:'Rajdhani',sans-serif;
+    font-size:0.8rem; letter-spacing:0.12em; cursor:pointer;
+    width:100%; max-width:400px; margin-bottom:14px;
+    position:relative; z-index:1;
+    transition:all 0.2s;
+  }
+  .daily-btn:hover { border-color:var(--accent); box-shadow:0 0 15px rgba(74,247,255,0.15); }
+  .daily-btn:disabled { opacity:0.3; cursor:not-allowed; }
+
+  /* CLICK STAR */
+  .click-area { position:relative; z-index:1; margin-bottom:20px; }
+  .star-btn {
+    width:clamp(140px,38vw,185px); height:clamp(140px,38vw,185px);
+    border-radius:50%;
+    border:3px solid var(--gold2);
+    background:radial-gradient(circle at 35% 35%, #ffe066, #ff8c00 60%, #c14000);
+    cursor:pointer;
+    font-size:clamp(3.5rem,10vw,5.5rem);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 30px rgba(255,165,0,0.4), 0 0 60px rgba(255,165,0,0.15), inset 0 -8px 20px rgba(0,0,0,0.3);
+    transition:transform 0.08s ease, box-shadow 0.08s ease;
+    user-select:none; -webkit-tap-highlight-color:transparent;
+    position:relative; overflow:hidden;
+  }
+  .star-btn::after {
+    content:''; position:absolute; inset:0; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .star-btn:active { transform:scale(0.9); box-shadow:0 0 50px rgba(255,165,0,0.6),0 0 80px rgba(255,165,0,0.25),inset 0 -4px 10px rgba(0,0,0,0.3); }
+  .star-btn.prestige-mode {
+    background:radial-gradient(circle at 35% 35%, #e0aaff, #a855f7 60%, #6b21a8);
+    border-color:var(--prestige);
+    box-shadow:0 0 30px rgba(168,85,247,0.5),0 0 60px rgba(168,85,247,0.2),inset 0 -8px 20px rgba(0,0,0,0.3);
+  }
+  @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(0.87)} 100%{transform:scale(1)} }
+  .star-btn.pop { animation:pop 0.12s ease; }
+
+  /* FLOAT TEXT */
+  .float-text {
+    position:fixed; font-family:'Orbitron',monospace; font-weight:700;
+    color:var(--gold); text-shadow:0 0 10px rgba(255,215,0,0.8);
+    pointer-events:none; z-index:999;
+    animation:floatUp 0.9s ease forwards; font-size:1.1rem;
+  }
+  .float-text.prestige-float { color:var(--prestige); text-shadow:0 0 10px rgba(168,85,247,0.8); }
+  @keyframes floatUp { 0%{opacity:1;transform:translateY(0) scale(1)} 100%{opacity:0;transform:translateY(-75px) scale(1.4)} }
+
+  /* TABS */
+  .tabs { display:flex; gap:6px; width:100%; max-width:400px; margin-bottom:12px; position:relative; z-index:1; }
+  .tab-btn {
+    flex:1; background:var(--panel); border:1px solid var(--border);
+    color:var(--text); opacity:0.5; border-radius:8px;
+    padding:7px 4px; font-family:'Rajdhani',sans-serif;
+    font-size:0.78rem; letter-spacing:0.1em; cursor:pointer;
+    transition:all 0.2s; text-transform:uppercase;
+  }
+  .tab-btn.active { opacity:1; border-color:var(--gold2); color:var(--gold); background:rgba(255,165,0,0.07); }
+  .tab-btn.prestige-tab.active { border-color:var(--prestige); color:var(--prestige); background:rgba(168,85,247,0.07); }
+
+  /* SECTION */
+  .section-title {
+    font-family:'Orbitron',monospace; font-size:0.65rem; letter-spacing:0.3em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:8px;
+    opacity:0.6; position:relative; z-index:1; width:100%; max-width:400px;
+  }
+  .tab-content { display:none; width:100%; max-width:400px; position:relative; z-index:1; margin-bottom:20px; }
+  .tab-content.active { display:flex; flex-direction:column; gap:8px; }
+
+  /* UPGRADE / PRESTIGE CARDS */
+  .upg-btn {
+    background:var(--panel); border:1px solid var(--border);
+    border-radius:10px; padding:11px 14px; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center;
+    transition:border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    color:var(--text); font-family:'Rajdhani',sans-serif;
+    text-align:left; width:100%;
+  }
+  .upg-btn:hover:not(:disabled) { border-color:var(--gold2); background:rgba(255,165,0,0.06); box-shadow:0 0 12px rgba(255,165,0,0.1); }
+  .upg-btn:disabled { opacity:0.3; cursor:not-allowed; }
+  .upg-btn.affordable { border-color:rgba(255,165,0,0.45); box-shadow:0 0 8px rgba(255,165,0,0.07); }
+  .upg-btn.prestige-upg:hover:not(:disabled) { border-color:var(--prestige); background:rgba(168,85,247,0.06); box-shadow:0 0 12px rgba(168,85,247,0.1); }
+  .upg-btn.prestige-upg.affordable { border-color:rgba(168,85,247,0.45); }
+  .upg-left { display:flex; flex-direction:column; gap:1px; }
+  .upg-name { font-size:0.95rem; font-weight:600; letter-spacing:0.04em; }
+  .upg-desc { font-size:0.72rem; opacity:0.45; letter-spacing:0.04em; }
+  .upg-right { display:flex; flex-direction:column; align-items:flex-end; gap:1px; flex-shrink:0; }
+  .upg-cost { font-family:'Orbitron',monospace; font-size:0.8rem; color:var(--gold); font-weight:700; }
+  .upg-cost.p-cost { color:var(--prestige); }
+  .upg-owned { font-size:0.65rem; opacity:0.35; letter-spacing:0.08em; }
+
+  /* MILESTONES */
+  .milestone-row { display:flex; gap:7px; flex-wrap:wrap; }
+  .badge {
+    background:var(--panel); border:1px solid var(--border);
+    border-radius:7px; padding:5px 11px; font-size:0.7rem;
+    letter-spacing:0.06em; opacity:0.3;
+    transition:opacity 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .badge.unlocked { opacity:1; border-color:var(--gold2); color:var(--gold); box-shadow:0 0 8px rgba(255,165,0,0.15); }
+  .badge.prestige-badge.unlocked { border-color:var(--prestige); color:var(--prestige); box-shadow:0 0 8px rgba(168,85,247,0.2); }
+
+  /* PRESTIGE BUTTON */
+  .prestige-btn {
+    background:linear-gradient(135deg,#2d1b69,#1a0a3d);
+    border:1px solid var(--prestige); color:var(--prestige);
+    border-radius:10px; padding:12px 20px;
+    font-family:'Orbitron',monospace; font-size:0.75rem;
+    letter-spacing:0.15em; cursor:pointer;
+    transition:all 0.2s; width:100%; max-width:400px;
+    position:relative; z-index:1; margin-bottom:10px;
+    box-shadow:0 0 20px rgba(168,85,247,0.15);
+  }
+  .prestige-btn:hover:not(:disabled) { box-shadow:0 0 30px rgba(168,85,247,0.3); transform:translateY(-1px); }
+  .prestige-btn:disabled { opacity:0.25; cursor:not-allowed; }
+
+  /* BOTTOM BUTTONS */
+  .bottom-row { display:flex; gap:8px; width:100%; max-width:400px; position:relative; z-index:1; margin-bottom:8px; }
+  .reset-btn {
+    flex:1; background:transparent; border:1px solid rgba(255,60,60,0.25);
+    color:rgba(255,100,100,0.4); border-radius:8px; padding:8px;
+    font-family:'Rajdhani',sans-serif; font-size:0.75rem;
+    letter-spacing:0.12em; cursor:pointer; transition:all 0.2s;
+  }
+  .reset-btn:hover { border-color:rgba(255,60,60,0.6); color:rgba(255,100,100,0.85); }
+
+  /* TOAST */
+  .toast {
+    position:fixed; top:18px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(135deg,#1a2540,#0d1020);
+    border:1px solid var(--gold2); color:var(--gold);
+    font-family:'Orbitron',monospace; font-size:0.7rem;
+    letter-spacing:0.12em; padding:9px 18px; border-radius:8px;
+    z-index:9999; box-shadow:0 0 20px rgba(255,165,0,0.3);
+    animation:toastIn 2.6s ease forwards; white-space:nowrap;
+    max-width:90vw; text-align:center;
+  }
+  .toast.p-toast { border-color:var(--prestige); color:var(--prestige); box-shadow:0 0 20px rgba(168,85,247,0.3); }
+  @keyframes toastIn {
+    0%{opacity:0;top:28px} 12%{opacity:1;top:18px} 78%{opacity:1;top:18px} 100%{opacity:0;top:8px}
+  }
+
+  /* SHIMMER */
+  @keyframes shimmer {
+    0%{box-shadow:0 0 30px rgba(255,165,0,0.4),0 0 60px rgba(255,165,0,0.15)}
+    50%{box-shadow:0 0 60px rgba(255,215,0,0.8),0 0 100px rgba(255,215,0,0.4)}
+    100%{box-shadow:0 0 30px rgba(255,165,0,0.4),0 0 60px rgba(255,165,0,0.15)}
+  }
+  @keyframes shimmerP {
+    0%{box-shadow:0 0 30px rgba(168,85,247,0.5),0 0 60px rgba(168,85,247,0.2)}
+    50%{box-shadow:0 0 60px rgba(192,132,252,0.9),0 0 120px rgba(168,85,247,0.5)}
+    100%{box-shadow:0 0 30px rgba(168,85,247,0.5),0 0 60px rgba(168,85,247,0.2)}
+  }
+  .shimmer { animation:shimmer 0.7s ease; }
+  .shimmerP { animation:shimmerP 0.7s ease; }
+
+  /* COMBO */
+  .combo-bar {
+    width:100%; max-width:400px; position:relative; z-index:1;
+    margin-bottom:10px; display:none;
+  }
+  .combo-text { font-size:0.72rem; letter-spacing:0.12em; color:var(--gold); margin-bottom:4px; }
+  .combo-track { background:var(--panel); border:1px solid var(--border); border-radius:4px; height:5px; overflow:hidden; }
+  .combo-fill { height:100%; background:linear-gradient(90deg,var(--gold2),var(--gold)); border-radius:4px; transition:width 0.1s linear; }
+</style>
+</head>
+<body>
+
+<div class="save-dot">AUTO-SAVE</div>
+
+<div class="header">
+  <h1>⭐ STAR FORGE</h1>
+  <p class="subtitle">Tap · Upgrade · Prestige</p>
+  <p class="prestige-label" id="prestigeLabel">✦ PRESTIGE MODE ACTIVE ✦</p>
+</div>
+
+<div class="score-panel">
+  <div class="score-row">
+    <div class="score-block">
+      <div class="score-value" id="score">0</div>
+      <div class="score-label">Stars</div>
+    </div>
+    <div class="score-block">
+      <div class="score-value" id="totalScore" style="font-size:clamp(1rem,4vw,1.5rem);color:var(--text);opacity:0.6;">0</div>
+      <div class="score-label">All Time</div>
+    </div>
+  </div>
+  <div class="per-sec" id="per-sec">+0 per second</div>
+  <div class="prestige-count" id="prestigeCount">✦ 0 Prestige Runs</div>
+</div>
+
+<button class="daily-btn" id="dailyBtn" onclick="claimDaily()">🎁 CLAIM DAILY BONUS</button>
+
+<div class="combo-bar" id="comboBar">
+  <div class="combo-text" id="comboText">🔥 COMBO ×1</div>
+  <div class="combo-track"><div class="combo-fill" id="comboFill" style="width:100%"></div></div>
+</div>
+
+<div class="click-area">
+  <button class="star-btn" id="mainBtn" onclick="clickStar(event)">⭐</button>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('upgrades',this)">⚡ Upgrades</button>
+  <button class="tab-btn" onclick="showTab('milestones',this)">🏆 Badges</button>
+  <button class="tab-btn prestige-tab" onclick="showTab('prestige',this)">✦ Prestige</button>
+</div>
+
+<!-- UPGRADES TAB -->
+<div class="tab-content active" id="tab-upgrades"></div>
+
+<!-- MILESTONES TAB -->
+<div class="tab-content" id="tab-milestones">
+  <div class="section-title">⭐ Star Milestones</div>
+  <div class="milestone-row" id="starBadges"></div>
+  <div class="section-title" style="margin-top:14px;">✦ Prestige Milestones</div>
+  <div class="milestone-row" id="prestigeBadges"></div>
+</div>
+
+<!-- PRESTIGE TAB -->
+<div class="tab-content" id="tab-prestige">
+  <div style="background:var(--panel);border:1px solid rgba(168,85,247,0.3);border-radius:12px;padding:14px;margin-bottom:8px;">
+    <div style="font-family:'Orbitron',monospace;font-size:0.72rem;letter-spacing:0.15em;color:var(--prestige);margin-bottom:8px;">✦ WHAT IS PRESTIGE?</div>
+    <div style="font-size:0.82rem;line-height:1.6;opacity:0.7;">Reset your stars & upgrades in exchange for <span style="color:var(--prestige);">Prestige Gems</span> — a permanent multiplier that makes every future run faster and stronger.</div>
+    <div style="margin-top:10px;font-size:0.82rem;color:var(--prestige);opacity:0.9;" id="prestigeGainPreview">Requires 1M stars to prestige.</div>
+  </div>
+  <div id="tab-prestige-upgrades"></div>
+</div>
+
+<button class="prestige-btn" id="prestigeBtn" onclick="doPrestige()" disabled>✦ PRESTIGE — Reset for Gems</button>
+
+<div class="bottom-row">
+  <button class="reset-btn" onclick="resetGame()">↺ HARD RESET</button>
+</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────
+let G = {
+  stars: 0,
+  totalStars: 0,
+  clickPower: 1,
+  passiveRate: 0,
+  prestigeRuns: 0,
+  prestigeGems: 0,
+  lastDaily: 0,
+  upgOwned: {},    // id -> {owned, cost}
+  pUpgOwned: {},   // prestige upgrade id -> owned
+  unlockedBadges: [],
+  unlockedPrestigeBadges: [],
+};
+
+// ─── UPGRADES ────────────────────────────────────────────────────
+const UPGRADES = [
+  { id:'u1', name:'⚡ Double Tap',    desc:'Each tap gives ×2 stars',    baseCost:50,    costMult:2.5, maxOwned:5,   apply:(g)=>{ g.clickPower*=2; } },
+  { id:'u2', name:'🚀 Star Rocket',   desc:'+1 star per second',          baseCost:80,    costMult:2.1, maxOwned:999, apply:(g)=>{ g.passiveRate+=1; } },
+  { id:'u3', name:'🌌 Nebula Core',   desc:'+5 stars per second',         baseCost:400,   costMult:1.9, maxOwned:999, apply:(g)=>{ g.passiveRate+=5; } },
+  { id:'u4', name:'💥 Triple Strike', desc:'Each tap gives ×3 stars',     baseCost:900,   costMult:3.0, maxOwned:3,   apply:(g)=>{ g.clickPower*=3; } },
+  { id:'u5', name:'✨ Pulsar',        desc:'+20 stars per second',        baseCost:4000,  costMult:2.0, maxOwned:999, apply:(g)=>{ g.passiveRate+=20; } },
+  { id:'u6', name:'🌠 Galaxy Forge',  desc:'+80 stars per second',        baseCost:20000, costMult:2.0, maxOwned:999, apply:(g)=>{ g.passiveRate+=80; } },
+  { id:'u7', name:'☄️ Comet Storm',   desc:'Each tap gives ×5 stars',     baseCost:50000, costMult:3.5, maxOwned:2,   apply:(g)=>{ g.clickPower*=5; } },
+  { id:'u8', name:'🌀 Supernova',     desc:'+500 stars per second',       baseCost:200000,costMult:2.2, maxOwned:999, apply:(g)=>{ g.passiveRate+=500; } },
+  { id:'u9', name:'🔱 Void Engine',   desc:'+2000 stars per second',      baseCost:1e6,   costMult:2.3, maxOwned:999, apply:(g)=>{ g.passiveRate+=2000; } },
+];
+
+const PRESTIGE_UPGRADES = [
+  { id:'p1', name:'✦ Gem Boost I',      desc:'All production ×1.5',      gemCost:1, maxOwned:5,   apply:(g,n)=>{ /* multiplier applied via getMultiplier */ } },
+  { id:'p2', name:'✦ Click God',        desc:'Tap power permanently ×2', gemCost:2, maxOwned:3,   apply:(g,n)=>{ } },
+  { id:'p3', name:'✦ Time Warp',        desc:'+100 stars/sec always',    gemCost:3, maxOwned:999, apply:(g,n)=>{ } },
+];
+
+function getPrestigeMultiplier() {
+  const gems = G.prestigeGems;
+  const p1 = G.pUpgOwned['p1'] || 0;
+  const p2 = G.pUpgOwned['p2'] || 0;
+  const p3 = G.pUpgOwned['p3'] || 0;
+  let mult = 1 + gems * 0.1;          // 10% per gem
+  mult *= Math.pow(1.5, p1);          // Gem Boost I
+  return mult;
+}
+
+function getClickBonus() {
+  const p2 = G.pUpgOwned['p2'] || 0;
+  return Math.pow(2, p2);
+}
+
+function getPassiveBonus() {
+  const p3 = G.pUpgOwned['p3'] || 0;
+  return p3 * 100;
+}
+
+// ─── MILESTONES ──────────────────────────────────────────────────
+const BADGES = [
+  {label:'⭐ 100',    req:100},
+  {label:'💫 1K',    req:1000},
+  {label:'🌟 10K',   req:10000},
+  {label:'🌌 100K',  req:100000},
+  {label:'🚀 1M',    req:1e6},
+  {label:'💎 10M',   req:1e7},
+  {label:'🌠 100M',  req:1e8},
+  {label:'🔱 1B',    req:1e9},
+];
+const PRESTIGE_BADGES = [
+  {label:'✦ 1st',  req:1},
+  {label:'✦ 3x',   req:3},
+  {label:'✦ 5x',   req:5},
+  {label:'✦ 10x',  req:10},
+];
+
+// ─── COMBO SYSTEM ────────────────────────────────────────────────
+let combo = 0;
+let comboTimer = null;
+const COMBO_DURATION = 2000;
+
+function getComboMult() {
+  if (combo <= 1) return 1;
+  if (combo < 5)  return 1.5;
+  if (combo < 15) return 2;
+  if (combo < 30) return 3;
+  return 5;
+}
+
+function updateCombo() {
+  combo++;
+  clearTimeout(comboTimer);
+  comboTimer = setTimeout(() => { combo = 0; updateComboUI(); }, COMBO_DURATION);
+  updateComboUI();
+}
+
+let comboStart = null;
+function updateComboUI() {
+  const bar = document.getElementById('comboBar');
+  if (combo <= 1) { bar.style.display = 'none'; return; }
+  bar.style.display = 'block';
+  document.getElementById('comboText').textContent = `🔥 COMBO ×${getComboMult()} (${combo} taps)`;
+  if (!comboStart) comboStart = Date.now();
+  const fill = document.getElementById('comboFill');
+  const elapsed = Date.now() - (Date.now() - COMBO_DURATION + COMBO_DURATION);
+  fill.style.width = '100%';
+  // animate down
+  let remaining = COMBO_DURATION;
+  const tick = setInterval(() => {
+    remaining -= 50;
+    const pct = Math.max(0, (remaining / COMBO_DURATION) * 100);
+    fill.style.width = pct + '%';
+    if (remaining <= 0) clearInterval(tick);
+  }, 50);
+}
+
+// ─── CLICK ───────────────────────────────────────────────────────
+function clickStar(e) {
+  updateCombo();
+  const prestigeMult = getPrestigeMultiplier();
+  const clickBonus = getClickBonus();
+  const comboMult = getComboMult();
+  const earned = Math.ceil(G.clickPower * clickBonus * prestigeMult * comboMult);
+  G.stars += earned;
+  G.totalStars += earned;
+  updateScore();
+  spawnFloat(e, '+' + fmt(earned), combo > 5);
+  const btn = document.getElementById('mainBtn');
+  btn.classList.remove('pop');
+  void btn.offsetWidth;
+  btn.classList.add('pop');
+  checkBadges();
+  renderUpgrades();
+  saveGame();
+}
+
+function spawnFloat(e, text, big) {
+  const el = document.createElement('div');
+  el.className = 'float-text' + (G.prestigeRuns > 0 && big ? ' prestige-float' : '');
+  el.textContent = text;
+  if (big) el.style.fontSize = '1.5rem';
+  const x = e.clientX ?? window.innerWidth/2;
+  const y = e.clientY ?? window.innerHeight/2;
+  el.style.left = (x - 20 + (Math.random()-0.5)*30) + 'px';
+  el.style.top  = (y - 10) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 950);
+}
+
+// ─── UPGRADES ────────────────────────────────────────────────────
+function initUpgradeState() {
+  UPGRADES.forEach(u => {
+    if (!G.upgOwned[u.id]) G.upgOwned[u.id] = { owned:0, cost:u.baseCost };
+  });
+  PRESTIGE_UPGRADES.forEach(u => {
+    if (!G.pUpgOwned[u.id]) G.pUpgOwned[u.id] = 0;
+  });
+}
+
+function rebuildPassiveAndClick() {
+  G.clickPower = 1; G.passiveRate = 0;
+  UPGRADES.forEach(u => {
+    const n = G.upgOwned[u.id]?.owned || 0;
+    for (let i=0; i<n; i++) u.apply(G);
+  });
+  G.passiveRate += getPassiveBonus();
+}
+
+function buyUpgrade(id) {
+  const u = UPGRADES.find(x=>x.id===id);
+  const state = G.upgOwned[id];
+  if (!u || !state) return;
+  if (G.stars < state.cost || state.owned >= u.maxOwned) return;
+  G.stars -= state.cost;
+  state.cost = Math.ceil(state.cost * u.costMult);
+  state.owned++;
+  u.apply(G);
+  updateScore();
+  renderUpgrades();
+  showToast('Upgrade: ' + u.name);
+  saveGame();
+}
+
+function buyPrestigeUpgrade(id) {
+  const u = PRESTIGE_UPGRADES.find(x=>x.id===id);
+  if (!u) return;
+  const owned = G.pUpgOwned[id] || 0;
+  if (G.prestigeGems < u.gemCost || owned >= u.maxOwned) return;
+  G.prestigeGems -= u.gemCost;
+  G.pUpgOwned[id] = owned + 1;
+  rebuildPassiveAndClick();
+  updateScore();
+  renderPrestigeUpgrades();
+  showToast('✦ Prestige upgrade: ' + u.name, true);
+  saveGame();
+}
+
+function renderUpgrades() {
+  const c = document.getElementById('tab-upgrades');
+  c.innerHTML = '';
+  UPGRADES.forEach(u => {
+    const state = G.upgOwned[u.id];
+    if (!state || state.owned >= u.maxOwned) return;
+    const canAfford = G.stars >= state.cost;
+    const btn = document.createElement('button');
+    btn.className = 'upg-btn' + (canAfford ? ' affordable' : '');
+    btn.disabled = !canAfford;
+    const maxTxt = u.maxOwned < 99 ? ` (${state.owned}/${u.maxOwned})` : ` ×${state.owned}`;
+    btn.innerHTML = `<div class="upg-left"><span class="upg-name">${u.name}</span><span class="upg-desc">${u.desc}</span></div>
+      <div class="upg-right"><span class="upg-cost">⭐ ${fmt(state.cost)}</span><span class="upg-owned">owned${maxTxt}</span></div>`;
+    btn.onclick = () => buyUpgrade(u.id);
+    c.appendChild(btn);
+  });
+  if (c.children.length === 0) {
+    c.innerHTML = '<div style="text-align:center;opacity:0.4;font-size:0.85rem;padding:20px;">All upgrades maxed! Try Prestige ✦</div>';
+  }
+}
+
+function renderPrestigeUpgrades() {
+  const c = document.getElementById('tab-prestige-upgrades');
+  c.innerHTML = '';
+  PRESTIGE_UPGRADES.forEach(u => {
+    const owned = G.pUpgOwned[u.id] || 0;
+    if (owned >= u.maxOwned) return;
+    const canAfford = G.prestigeGems >= u.gemCost;
+    const btn = document.createElement('button');
+    btn.className = 'upg-btn prestige-upg' + (canAfford ? ' affordable' : '');
+    btn.disabled = !canAfford;
+    btn.innerHTML = `<div class="upg-left"><span class="upg-name">${u.name}</span><span class="upg-desc">${u.desc}</span></div>
+      <div class="upg-right"><span class="upg-cost p-cost">💎 ${u.gemCost}</span><span class="upg-owned">owned ×${owned}</span></div>`;
+    btn.onclick = () => buyPrestigeUpgrade(u.id);
+    c.appendChild(btn);
+  });
+  // Prestige gain preview
+  const gemsIfPrestige = G.totalStars >= 1e6 ? Math.floor(Math.log10(G.totalStars/1e5)) : 0;
+  const preview = document.getElementById('prestigeGainPreview');
+  if (G.totalStars >= 1e6) {
+    preview.textContent = `✦ Prestige now = +${gemsIfPrestige} Gem${gemsIfPrestige!==1?'s':''} (you have ${G.prestigeGems} 💎)`;
+    preview.style.color = 'var(--prestige)';
+  } else {
+    const needed = fmt(1e6 - G.totalStars);
+    preview.textContent = `Need ${needed} more stars to prestige.`;
+    preview.style.color = '';
+  }
+  // Prestige button
+  const pb = document.getElementById('prestigeBtn');
+  pb.disabled = G.totalStars < 1e6;
+  if (!pb.disabled) {
+    pb.textContent = `✦ PRESTIGE — Earn +${gemsIfPrestige} Gem${gemsIfPrestige!==1?'s':''}`;
+  } else {
+    pb.textContent = '✦ PRESTIGE — Reach 1M stars first';
+  }
+}
+
+// ─── PRESTIGE ────────────────────────────────────────────────────
+function doPrestige() {
+  if (G.totalStars < 1e6) return;
+  const gems = Math.floor(Math.log10(G.totalStars/1e5));
+  if (!confirm(`Prestige! Earn ${gems} Gem${gems!==1?'s':''}?\n\nYour stars & upgrades reset. Prestige multiplier grows permanently.`)) return;
+  G.prestigeGems += gems;
+  G.prestigeRuns++;
+  G.stars = 0;
+  G.totalStars = 0;
+  G.clickPower = 1;
+  G.passiveRate = 0;
+  UPGRADES.forEach(u => { G.upgOwned[u.id] = { owned:0, cost:u.baseCost }; });
+  rebuildPassiveAndClick();
+  updateScore();
+  renderUpgrades();
+  renderPrestigeUpgrades();
+  renderBadges();
+  updatePrestigeUI();
+  showToast(`✦ Prestige! +${gems} Gem${gems!==1?'s':''}. Mult: ×${getPrestigeMultiplier().toFixed(1)}`, true);
+  const btn = document.getElementById('mainBtn');
+  btn.classList.add('shimmerP');
+  setTimeout(()=>btn.classList.remove('shimmerP'),800);
+  saveGame();
+}
+
+function updatePrestigeUI() {
+  const isP = G.prestigeRuns > 0;
+  document.getElementById('prestigeLabel').style.display = isP ? 'block' : 'none';
+  document.getElementById('prestigeCount').style.display = isP ? 'block' : 'none';
+  document.getElementById('prestigeCount').textContent = `✦ ${G.prestigeRuns} Prestige Run${G.prestigeRuns!==1?'s':''} · ${G.prestigeGems} 💎`;
+  const btn = document.getElementById('mainBtn');
+  if (isP) btn.classList.add('prestige-mode'); else btn.classList.remove('prestige-mode');
+}
+
+// ─── BADGES ──────────────────────────────────────────────────────
+function renderBadges() {
+  const sb = document.getElementById('starBadges');
+  const pb = document.getElementById('prestigeBadges');
+  sb.innerHTML = ''; pb.innerHTML = '';
+  BADGES.forEach((m,i) => {
+    const b = document.createElement('div');
+    b.className = 'badge' + (G.unlockedBadges.includes(i)?' unlocked':'');
+    b.textContent = m.label; sb.appendChild(b);
+  });
+  PRESTIGE_BADGES.forEach((m,i) => {
+    const b = document.createElement('div');
+    b.className = 'badge prestige-badge' + (G.unlockedPrestigeBadges.includes(i)?' unlocked':'');
+    b.textContent = m.label; pb.appendChild(b);
+  });
+}
+
+function checkBadges() {
+  let changed = false;
+  BADGES.forEach((m,i) => {
+    if (!G.unlockedBadges.includes(i) && G.totalStars >= m.req) {
+      G.unlockedBadges.push(i);
+      document.querySelectorAll('#starBadges .badge')[i]?.classList.add('unlocked');
+      const btn = document.getElementById('mainBtn');
+      btn.classList.add('shimmer');
+      setTimeout(()=>btn.classList.remove('shimmer'),800);
+      showToast('🏆 ' + m.label + ' reached!');
+      changed = true;
+    }
+  });
+  PRESTIGE_BADGES.forEach((m,i) => {
+    if (!G.unlockedPrestigeBadges.includes(i) && G.prestigeRuns >= m.req) {
+      G.unlockedPrestigeBadges.push(i);
+      document.querySelectorAll('#prestigeBadges .badge')[i]?.classList.add('unlocked');
+      showToast('✦ Prestige badge: ' + m.label, true);
+      changed = true;
+    }
+  });
+}
+
+// ─── DAILY BONUS ─────────────────────────────────────────────────
+function claimDaily() {
+  const now = Date.now();
+  const elapsed = now - G.lastDaily;
+  if (elapsed < 86400000) {
+    const hoursLeft = Math.ceil((86400000 - elapsed) / 3600000);
+    showToast(`⏰ Come back in ${hoursLeft}h for next bonus!`);
+    return;
+  }
+  G.lastDaily = now;
+  const bonus = Math.max(100, Math.floor(G.passiveRate * 300));
+  G.stars += bonus; G.totalStars += bonus;
+  updateScore();
+  checkBadges();
+  renderUpgrades();
+  updateDailyBtn();
+  showToast(`🎁 Daily bonus: +${fmt(bonus)} stars!`);
+  saveGame();
+}
+
+function updateDailyBtn() {
+  const btn = document.getElementById('dailyBtn');
+  const elapsed = Date.now() - G.lastDaily;
+  if (G.lastDaily > 0 && elapsed < 86400000) {
+    const h = Math.ceil((86400000 - elapsed)/3600000);
+    btn.textContent = `🎁 Daily Bonus — Come back in ${h}h`;
+    btn.disabled = true;
+  } else {
+    btn.textContent = '🎁 CLAIM DAILY BONUS';
+    btn.disabled = false;
+  }
+}
+
+// ─── SCORE ───────────────────────────────────────────────────────
+function fmt(n) {
+  n = Math.floor(n);
+  if (n >= 1e12) return (n/1e12).toFixed(2)+'T';
+  if (n >= 1e9)  return (n/1e9).toFixed(2)+'B';
+  if (n >= 1e6)  return (n/1e6).toFixed(2)+'M';
+  if (n >= 1e3)  return (n/1e3).toFixed(1)+'K';
+  return n.toLocaleString();
+}
+
+function updateScore() {
+  const pMult = getPrestigeMultiplier();
+  const effectivePassive = (G.passiveRate + getPassiveBonus()) * pMult;
+  document.getElementById('score').textContent = fmt(G.stars);
+  document.getElementById('totalScore').textContent = fmt(G.totalStars);
+  document.getElementById('per-sec').textContent = '+' + fmt(effectivePassive) + '/sec · ×' + pMult.toFixed(1) + ' mult';
+}
+
+// ─── TABS ────────────────────────────────────────────────────────
+function showTab(name, el) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  el.classList.add('active');
+}
+
+// ─── SAVE / LOAD ─────────────────────────────────────────────────
+function saveGame() {
+  try { localStorage.setItem('starForgeV2', JSON.stringify(G)); } catch(e){}
+}
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem('starForgeV2');
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    Object.assign(G, saved);
+  } catch(e){}
+}
+
+function resetGame() {
+  if (!confirm('HARD RESET — delete ALL progress including prestige? This cannot be undone!')) return;
+  localStorage.removeItem('starForgeV2');
+  location.reload();
+}
+
+// ─── TOAST ───────────────────────────────────────────────────────
+function showToast(msg, isPrestige=false) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (isPrestige ? ' p-toast' : '');
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 2700);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────
+loadGame();
+initUpgradeState();
+rebuildPassiveAndClick();
+updateScore();
+renderUpgrades();
+renderPrestigeUpgrades();
+renderBadges();
+updatePrestigeUI();
+updateDailyBtn();
+
+// Offline earnings
+(function applyOffline() {
+  try {
+    const raw = localStorage.getItem('starForgeLastTime');
+    const last = raw ? parseInt(raw) : null;
+    if (last && G.passiveRate > 0) {
+      const secs = Math.min((Date.now() - last) / 1000, 3600); // cap 1hr
+      const earned = Math.floor(G.passiveRate * getPrestigeMultiplier() * secs);
+      if (earned > 0) {
+        G.stars += earned; G.totalStars += earned;
+        updateScore(); checkBadges(); renderUpgrades();
+        showToast('💤 Offline: +' + fmt(earned) + ' stars!');
+      }
+    }
+  } catch(e){}
+})();
+
+// Save timestamp every 5s
+setInterval(() => {
+  try { localStorage.setItem('starForgeLastTime', Date.now()); } catch(e){}
+  saveGame();
+}, 5000);
+
+// Update daily btn every minute
+setInterval(updateDailyBtn, 60000);
+
+// Passive tick
+setInterval(() => {
+  if (G.passiveRate > 0) {
+    const pMult = getPrestigeMultiplier();
+    const effectiveRate = (G.passiveRate + getPassiveBonus()) * pMult;
+    const earned = effectiveRate / 20;
+    G.stars += earned; G.totalStars += earned;
+    updateScore(); checkBadges();
+    renderPrestigeUpgrades();
+  }
+}, 50);
+
+// Render upgrades every 2s for affordability update
+setInterval(renderUpgrades, 2000);
+</script>
+</body>
+</html>
